@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KMODA - Tienda de ropa moderna con las mejores prendas para ti. Blusas, jeans, shorts, busos y accesorios.">
+    <meta name="keywords" content="ropa, blusas, jeans, shorts, busos, accesorios, tienda online">
+    <meta property="og:title" content="KMODA - Tienda de Ropa Moderna">
+    <meta property="og:description" content="Descubre nuestras colecciones de ropa moderna. Blusas, jeans, shorts, busos y accesorios.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://kmoda.com">
+    <meta name="theme-color" content="#000000">
+    <title>KMODA - Tienda de Ropa Moderna</title>
+    <link rel="canonical" href="https://kmoda.com/index.html">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>KMODA</h1>
+                <p class="tagline">Moda moderna para ti</p>
+            </div>
+            <nav class="nav-main">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link active">Inicio</a></li>
+                    <li><a href="#categories" class="nav-link">Categorías</a></li>
+                    <li><a href="#about" class="nav-link">Nosotros</a></li>
+                </ul>
+            </nav>
+            <div class="header-right">
+                <input type="text" id="searchInput" class="search-box" placeholder="Buscar productos..." aria-label="Buscar productos">
+                <a href="cart.html" class="cart-icon" aria-label="Ver carrito">
+                    <span class="cart-text">🛒</span>
+                    <span class="cart-badge" id="cartBadge" aria-live="polite">0</span>
+                </a>
+                <a href="admin.html" class="admin-link" title="Panel de administración">⚙️</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content">
+                <h2>Bienvenido a KMODA</h2>
+                <p>Descubre nuestras colecciones de ropa moderna y de calidad</p>
+            </div>
+        </section>
+
+        <!-- Categories Section -->
+        <section class="categories-section" id="categories">
+            <h2>Categorías</h2>
+            <div class="categories-grid">
+                <button class="category-btn active" data-category="all" aria-pressed="true">
+                    Todas <span class="category-count">(0)</span>
+                </button>
+                <button class="category-btn" data-category="Blusas" aria-pressed="false">
+                    Blusas <span class="category-count">(0)</span>
+                </button>
+                <button class="category-btn" data-category="Jeans" aria-pressed="false">
+                    Jeans <span class="category-count">(0)</span>
+                </button>
+                <button class="category-btn" data-category="Shorts" aria-pressed="false">
+                    Shorts <span class="category-count">(0)</span>
+                </button>
+                <button class="category-btn" data-category="Busos" aria-pressed="false">
+                    Busos <span class="category-count">(0)</span>
+                </button>
+                <button class="category-btn" data-category="Accesorios" aria-pressed="false">
+                    Accesorios <span class="category-count">(0)</span>
+                </button>
+            </div>
+        </section>
+
+        <!-- Products Grid -->
+        <section class="products-section">
+            <div id="productsGrid" class="products-grid" role="region" aria-label="Galería de productos">
+                <!-- Products will be loaded here by JavaScript -->
+            </div>
+            <div id="emptyMessage" class="empty-message" style="display:none;">
+                <p>No hay productos en esta categoría.</p>
+                <button class="btn-primary" onclick="resetCategory()">Ver todos los productos</button>
+            </div>
+            <div id="searchEmptyMessage" class="empty-message" style="display:none;">
+                <p>No se encontraron productos que coincidan con tu búsqueda.</p>
+                <button class="btn-primary" onclick="clearSearch()">Limpiar búsqueda</button>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about-section" id="about">
+            <h2>Sobre KMODA</h2>
+            <p>En KMODA creemos que la moda debe ser accesible, moderna y de calidad. Nuestra misión es traerte las mejores prendas con los precios más justos del mercado. Cada producto en nuestra tienda es seleccionado con cuidado para asegurar que recibas exactamente lo que esperas.</p>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>Información</h3>
+                <ul>
+                    <li><a href="#about">Sobre nosotros</a></li>
+                    <li><a href="privacy.html">Privacidad</a></li>
+                    <li><a href="returns.html">Devoluciones</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h3>Contacto</h3>
+                <p>Email: <a href="mailto:info@kmoda.com">info@kmoda.com</a></p>
+                <p>Teléfono: +57 1 2345 6789</p>
+            </div>
+            <div class="footer-section">
+                <h3>Síguenos</h3>
+                <div class="social-links">
+                    <a href="#" aria-label="Facebook">f</a>
+                    <a href="#" aria-label="Instagram">📷</a>
+                    <a href="#" aria-label="Twitter">𝕏</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 KMODA. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.0';
+        window.createSupabaseClient = createClient;
+        window.Supabase = { createClient };
+    </script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-storage.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>

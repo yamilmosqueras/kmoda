@@ -1,0 +1,22 @@
+# Robots.txt for KMODA
+# Google, Bing and other robots read this file to understand how to crawl our site
+
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin.js
+Disallow: /storage.js
+
+# Specific rules for Google
+User-agent: Googlebot
+Allow: /
+
+# Specific rules for Bing
+User-agent: Bingbot
+Allow: /
+
+# Delay between requests (in seconds) - adjust if needed
+Crawl-delay: 1
+
+# Sitemap location
+Sitemap: /sitemap.xml

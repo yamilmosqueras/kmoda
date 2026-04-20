@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Panel de Administración - KMODA</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="admin-page">
+    <header class="header">
+        <div class="header-container">
+            <div class="logo">
+                <h1>KMODA Admin</h1>
+            </div>
+            <nav class="nav-main">
+                <ul class="nav-list">
+                    <li><a href="index.html" class="nav-link">Tienda</a></li>
+                    <li><a href="admin.html" class="nav-link active">Admin</a></li>
+                </ul>
+            </nav>
+            <button id="logoutBtn" class="btn-secondary" onclick="logout()" style="display:none;">Salir</button>
+        </div>
+    </header>
+
+    <main class="admin-main">
+        <!-- Login Section -->
+        <section id="loginSection" class="admin-section">
+            <div class="login-container">
+                <h2>Panel de Administración</h2>
+                <p>Ingresa tu contraseña para acceder</p>
+                <form id="loginForm" onsubmit="handleLogin(event)">
+                    <div class="form-group">
+                        <label for="adminPassword">Contraseña:</label>
+                        <input type="password" id="adminPassword" required aria-label="Contraseña">
+                        <small>Contraseña por defecto: admin123</small>
+                    </div>
+                    <button type="submit" class="btn-primary">Acceder</button>
+                </form>
+                <div id="loginError" class="error-message" style="display:none;"></div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="adminDashboard" class="admin-section" style="display:none;">
+            <h2>Gestión de Productos</h2>
+
+            <!-- Add Product Form -->
+            <div class="form-container">
+                <h3>Agregar Nuevo Producto</h3>
+                <form id="productForm" onsubmit="handleAddProduct(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productName">Nombre del Producto *</label>
+                            <input type="text" id="productName" maxlength="100" required aria-label="Nombre del producto">
+                            <small>Máximo 100 caracteres</small>
+                        </div>
+                        <div class="form-group">
+                            <label for="productCategory">Categoría *</label>
+                            <select id="productCategory" required aria-label="Categoría">
+                                <option value="">Selecciona una categoría</option>
+                                <option value="Blusas">Blusas</option>
+                                <option value="Jeans">Jeans</option>
+                                <option value="Shorts">Shorts</option>
+                                <option value="Busos">Busos</option>
+                                <option value="Accesorios">Accesorios</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="productDescription">Descripción *</label>
+                        <textarea id="productDescription" maxlength="500" rows="4" required aria-label="Descripción del producto"></textarea>
+                        <small>Máximo 500 caracteres</small>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="productPrice">Precio ($) *</label>
+                            <input type="number" id="productPrice" step="0.01" min="0.01" required aria-label="Precio del producto">
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stock (Cantidad) *</label>
+                            <input type="number" id="productStock" min="0" value="0" required aria-label="Cantidad en stock">
+                        </div>
+                        <div class="form-group">
+                            <label for="productImage">Imagen del Producto *</label>
+                            <input type="file" id="productImage" accept="image/jpeg,image/png,image/webp" required aria-label="Imagen del producto">
+                            <small>JPG, PNG o WebP. Máximo 5MB</small>
+                        </div>
+                    </div>
+
+                    <div id="imagePreview" class="image-preview"></div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn-primary">Guardar Producto</button>
+                        <button type="reset" class="btn-secondary">Limpiar</button>
+                    </div>
+
+                    <div id="formMessage" class="message" style="display:none;"></div>
+                </form>
+            </div>
+
+            <!-- Products List -->
+            <div class="products-list-container">
+                <h3>Productos Existentes</h3>
+                <div id="productsList" class="products-list">
+                    <!-- Products will be listed here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-bottom">
+            <p>&copy; 2026 KMODA Admin Panel</p>
+        </div>
+    </footer>
+
+    <!-- Edit Modal -->
+    <div id="editModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span class="close" onclick="closeEditModal()">&times;</span>
+            <h3>Editar Producto</h3>
+            <form id="editForm" onsubmit="handleEditProduct(event)">
+                <input type="hidden" id="editProductId">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProductName">Nombre del Producto *</label>
+                        <input type="text" id="editProductName" maxlength="100" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductCategory">Categoría *</label>
+                        <select id="editProductCategory" required>
+                            <option value="Blusas">Blusas</option>
+                            <option value="Jeans">Jeans</option>
+                            <option value="Shorts">Shorts</option>
+                            <option value="Busos">Busos</option>
+                            <option value="Accesorios">Accesorios</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="editProductDescription">Descripción *</label>
+                    <textarea id="editProductDescription" maxlength="500" rows="4" required></textarea>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="editProductPrice">Precio ($) *</label>
+                        <input type="number" id="editProductPrice" step="0.01" min="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductStock">Stock (Cantidad) *</label>
+                        <input type="number" id="editProductStock" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="editProductImage">Nueva Imagen (opcional)</label>
+                        <input type="file" id="editProductImage" accept="image/jpeg,image/png,image/webp">
+                        <small>Dejalo en blanco para mantener la imagen actual</small>
+                    </div>
+                </div>
+
+                <div id="editImagePreview" class="image-preview"></div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn-primary">Actualizar</button>
+                    <button type="button" class="btn-secondary" onclick="closeEditModal()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.39.0';
+        window.createSupabaseClient = createClient;
+        window.Supabase = { createClient };
+    </script>
+    <script src="js/supabase-config.js"></script>
+    <script src="js/supabase-storage.js"></script>
+    <script src="js/admin.js"></script>
+</body>
+</html>
